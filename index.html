@@ -53,12 +53,312 @@
             accent-color: green;
         }
 
+        .page-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .left-side {
+            width: 35%;
+        }
+
+        .right-side {
+            width: 65%;
+            position: sticky;
+            top: 20px;
+            max-height: 95vh;
+            overflow-y: auto;
+            background-color: rgb(31, 28, 28);
+            border: 1px solid rgb(75, 75, 75);
+            border-radius: 1em;
+            padding: 20px;
+        }
+
+        .calendar-date {
+            color: white;
+            border-bottom: 1px solid rgb(90, 90, 90);
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        .calendar-date:first-of-type {
+            margin-top: 5px;
+        }
+
+        .calendar-event {
+            background-color: rgb(52, 50, 47);
+            border-left: 5px solid rgb(118, 160, 211);
+            border-radius: 0.5em;
+            margin: 10px 0;
+            padding: 12px;
+        }
+
+        .calendar-event h3 {
+            color: white;
+            margin: 0 0 7px;
+            font-size: 1rem;
+        }
+
+        .calendar-event p {
+            margin: 3px 0;
+        }
+
+        .completed-event {
+            border-left-color: green;
+            color: rgb(162, 228, 162);
+        }
+
+        /* Stack the sections on smaller screens */
+        @media (max-width: 900px) {
+            .page-layout {
+                flex-direction: column;
+            }
+
+            .left-side,
+            .right-side {
+                width: auto;
+            }
+
+            .right-side {
+                position: static;
+                max-height: none;
+            }
+        }
+        /* Make checklist items clickable */
+#todoList li,
+#quickList li {
+    cursor: pointer;
+}
+
+/* Checked checklist item */
+#todoList li.completed,
+#quickList li.completed {
+    color: rgb(162, 228, 162);
+}
+
+/* Green checkbox */
+#todoList li.completed input[type="checkbox"],
+#quickList li.completed input[type="checkbox"] {
+    accent-color: green;
+}
+
+/* Calendar dates can be clicked */
+.calendar-date {
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+}
+
+/* Completed calendar day */
+.calendar-date.completed-date {
+    color: rgb(162, 228, 162);
+    border-bottom-color: green;
+    background-color: rgb(48, 63, 48);
+    border-radius: 0.4em;
+    padding: 8px;
+}
+
+.calendar-event {
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+}
+
+.calendar-event.completed-event {
+    border-left-color: green;
+    color: rgb(162, 228, 162);
+    background-color: rgb(48, 63, 48);
+}
+
+.calendar-event.completed-event h3,
+.calendar-event.completed-event p {
+    color: rgb(162, 228, 162);
+}
+
     </style>
 </head>
 
 <body>
-    <h1 style="text-align: center; color: white;">Assignment 5 Study List</h1>
-    <p>Study these in this exact order:</p>
+
+    <header>
+        <h1 style="text-align: center; color: white; font-size: 3em;">
+                Week 11 
+        </h1>
+    </header>
+
+<div class="page-layout">
+
+    <!-- LEFT SIDE -->
+    <div class="left-side">
+
+        <main>
+            <h1 style="text-align: center; color: white;">
+                Hand in
+            </h1>
+
+            <ul id="todoList">
+    <li><label><input type="checkbox" > JAVA – Submit Assignment 5 </label></li>
+    <li><label><input type="checkbox"> CLIENT – Submit Assignment 4</label></li>
+    <li><label><input type="checkbox"> COMP – Presentation 4</label></li>
+    <li><label><input type="checkbox"> INDG – Letter Writing Assignment</label></li>
+    <li><label><input type="checkbox"> COMP – Assignment 5</label></li>
+    <li><label><input type="checkbox"> SYS – Assignment 4</label></li>
+</ul>
+
+<h3>Quick</h3>
+
+<ul id="quickList">
+    <li><label><input type="checkbox"> COMP – OLA 6</label></li>
+    <li><label><input type="checkbox"> MATH – Assignment 10</label></li>
+</ul>
+        </main>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="right-side">
+
+        <h1 style="text-align: center; color: white;">
+            Upcoming Due Dates
+        </h1>
+
+        <h2 class="calendar-date">Monday, July 27</h2>
+
+
+<div class="calendar-event">
+    <h3>Java — Assignment 5</h3>
+    <p>Due at 11:59 PM</p>
+</div>
+
+
+<h2 class="calendar-date">Tuesday, July 28</h2>
+
+<div class="calendar-event">
+    <h3>Systems Analysis — Activity 8</h3>
+    <p>Due at 12:00 PM</p>
+</div>
+
+<div class="calendar-event">
+    <h3>Indigenous — Reflections</h3>
+    <p>I was today years old when I learned (6)</p>
+    <p>Due at 11:59 PM</p>
+</div>
+
+<div class="calendar-event">
+    <h3>Indigenous — In Class Small Group Discussions (3)</h3>
+    <p>Due at 11:59 PM</p>
+</div>
+
+<div class="calendar-event">
+    <h3>Client Web — A4: SVG and JavaScript</h3>
+    <p>Due at 11:59 PM</p>
+</div>
+
+
+<h2 class="calendar-date">Thursday, July 30</h2>
+
+<div class="calendar-event">
+    <h3>Comp Writing — Presentation 5</h3>
+    <p>Product Evaluation and Recommendation</p>
+    <p>Due at 11:59 PM</p>
+</div>
+
+        <h2 class="calendar-date">Sunday, August 2</h2>
+
+        <div class="calendar-event">
+            <h3>Math — Assignment 09 ✅</h3>
+            <p>Due at 11:59 PM</p>
+        </div>
+
+        <div class="calendar-event">
+            <h3>Comp Writing — Online Learning Activity 6</h3>
+            <p>Gamefication</p>
+            <p>Due at 11:59 PM</p>
+        </div>
+
+
+
+
+        <h2 class="calendar-date">Tuesday, August 4</h2>
+
+        <div class="calendar-event">
+            <h3>Indigenous — Letter Writing Assessment</h3>
+            <p>Due at 11:59 PM</p>
+        </div>
+
+        <div class="calendar-event">
+            <h3>Systems Analysis — Activity 9</h3>
+            <p>Due at 11:59 PM</p>
+        </div>
+
+        <div class="calendar-event">
+            <h3>Comp Writing — Assignment 5</h3>
+            <p>Product Evaluation Technical Report</p>
+            <p>Due at 11:59 PM</p>
+        </div>
+
+
+        <h2 class="calendar-date">Wednesday, August 5</h2>
+
+        <div class="calendar-event">
+            <h3>Unsubscribe from ChatGPT Subscription</h3>
+            <p>All-day reminder</p>
+        </div>
+
+
+        <h2 class="calendar-date">Friday, August 7</h2>
+
+        <div class="calendar-event">
+            <h3>Systems Analysis — Assignment 4</h3>
+            <p>Due at 11:59 PM</p>
+        </div>
+
+
+        <h2 class="calendar-date">Sunday, August 9</h2>
+
+        <div class="calendar-event">
+            <h3>Math — Assignment 10</h3>
+            <p>Due at 11:59 PM</p>
+        </div>
+
+
+
+        <h2 class="calendar-date">Tuesday, August 11</h2>
+
+        <div class="calendar-event">
+            <h3>Java Final Exam</h3>
+            <p>All-day event</p>
+        </div>
+
+
+        <h2 class="calendar-date">Wednesday, August 12</h2>
+
+        <div class="calendar-event">
+            <h3>Math Final Exam</h3>
+            <p>All-day event</p>
+        </div>
+
+
+        <h2 class="calendar-date">Thursday, August 13</h2>
+
+        <div class="calendar-event">
+            <h3>HTML Final Exam</h3>
+            <p>All-day event</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+    <main>
+    <h1 style="text-align: center; color: white;">Java Assignment 5 Study List</h1>
+    <h1>Java catchup</h1>
 
     <ol id="studyList">
         <li>
@@ -245,5 +545,6 @@
             <p>Search: why fetch fails from local file CORS</p>
         </li>
     </ol>
+    </main>
 </body>
 </html>
