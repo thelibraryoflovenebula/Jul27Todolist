@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrick's Study list</title>
+    <script src="index.js" defer></script>
+
+    <style>
+
+        body {
+            color: rgb(159, 159, 159);
+            background-color: rgb(20, 16, 16);
+        }
+        label {
+            font-weight: bold;
+        }
+
+        li {
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            background-color: rgb(52, 50, 47);
+            color: white;
+            border-radius: 1em;
+        }
+
+        .notes {
+            display: block;
+            width: 90%;
+            min-height: 100px;
+            margin-top: 10px;
+            padding: 10px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Make the entire completed list item green */
+        li.completed {
+            color: rgb(162, 228, 162);
+        }
+
+        /* Make the textarea green too */
+        li.completed textarea {
+            color: rgb(178, 225, 178);
+            border: 2px solid green;
+            background-color: rgb(48, 63, 48);
+        }
+
+        /* Make the checkbox use green */
+        li.completed input[type="checkbox"] {
+            accent-color: green;
+        }
+
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align: center; color: white;">Assignment 5 Study List</h1>
+    <p>Study these in this exact order:</p>
+
+    <ol id="studyList">
+        <li>
+            <label>
+                <input type="checkbox">
+                JSON syntax and JSON data types
+            </label>
+            <p>Search: JSON syntax for beginners</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                JSON vs JavaScript objects
+            </label>
+            <p>Search: JSON vs JavaScript object explained</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                JSON.parse() and JSON.stringify()
+            </label>
+            <p>Search: JSON parse and stringify explained</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Reading arrays of objects returned as JSON
+            </label>
+            <p>Search: JavaScript JSON array of objects</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Client–server request and response model
+            </label>
+            <p>Search: client server request response explained web development</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                HTTP basics: GET vs POST
+            </label>
+            <p>Search: HTTP GET vs POST for beginners</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Asynchronous JavaScript
+            </label>
+            <p>Search: asynchronous JavaScript explained simply</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Promises
+            </label>
+            <p>Search: JavaScript promises for beginners</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Fetch API fundamentals
+            </label>
+            <p>Search: JavaScript fetch API beginner tutorial</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Using response.text() with fetch
+            </label>
+            <p>Search: JavaScript fetch response text</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Using response.json() with fetch
+            </label>
+            <p>Search: JavaScript fetch response json</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Using async and await with fetch
+            </label>
+            <p>Search: JavaScript async await fetch beginner</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                GET query parameters
+            </label>
+            <p>Search: JavaScript fetch GET query parameters</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                URLSearchParams and URL encoding
+            </label>
+            <p>Search: JavaScript URLSearchParams tutorial</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Sending a POST request with fetch
+            </label>
+            <p>Search: JavaScript fetch POST request beginner</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                POST body formats: FormData and URLSearchParams
+            </label>
+            <p>Search: fetch POST FormData vs URLSearchParams</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Displaying fetched JSON using DOM manipulation
+            </label>
+            <p>Search: display fetch JSON data in HTML JavaScript</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Creating HTML cards from an array of objects
+            </label>
+            <p>Search: JavaScript dynamically create cards from array</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Creating table rows and cells dynamically
+            </label>
+            <p>Search: JavaScript create table rows from JSON</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Fetch error handling: response.ok and try...catch
+            </label>
+            <p>Search: JavaScript fetch error handling response ok try catch</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Browser DevTools Network tab
+            </label>
+            <p>Search: Chrome DevTools Network tab fetch tutorial</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                CORS basics
+            </label>
+            <p>Search: CORS explained simply</p>
+        </li>
+
+        <li>
+            <label>
+                <input type="checkbox">
+                Testing AJAX on a hosted server instead of a local file
+            </label>
+            <p>Search: why fetch fails from local file CORS</p>
+        </li>
+    </ol>
+</body>
+</html>
